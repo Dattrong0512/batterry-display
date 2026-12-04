@@ -95,13 +95,19 @@ impl AppState {
     fn new(hwnd: HWND, hinstance: HINSTANCE, taskbar_created_msg: u32) -> Self {
         let tooltip_hwnd = create_tooltip_window(hwnd, hinstance);
         let dpi = unsafe { GetDpiForSystem() }.max(96);
+        let mut settings = Settings::load();
+        if !settings.autostart_initialized {
+            let _ = autostart::set_enabled(true);
+            settings.autostart_initialized = true;
+            settings.save();
+        }
         Self {
             hwnd,
             tooltip_hwnd,
             hinstance,
             taskbar_created_msg,
             devices: Vec::new(),
-            settings: Settings::load(),
+            settings,
             hovered: false,
             dpi,
             pos_x: 0,

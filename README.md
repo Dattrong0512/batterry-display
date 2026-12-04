@@ -8,7 +8,7 @@
 
 1. Vào trang [**Releases**](https://github.com/Dattrong0512/batterry-display/releases/latest) và tải file **`BatteryDevice.exe`**.
 2. Chạy trực tiếp `BatteryDevice.exe` (tự động link tĩnh CRT — **không cần cài Visual C++ Redistributable hay .NET**).
-3. Widget trong suốt tự động neo ngay bên cạnh mũi tên khay hệ thống trên Taskbar Windows 10/11 và tự ẩn khi có ứng dụng toàn màn hình.
+3. Widget trong suốt tự động neo ngay bên cạnh mũi tên khay hệ thống trên Taskbar Windows 10/11, mặc định bật **Khởi động cùng Windows** ở lần chạy đầu (có thể tắt/bật lại trong menu chuột phải) và tự ẩn khi có ứng dụng toàn màn hình.
 
 ---
 

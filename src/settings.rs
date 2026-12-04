@@ -8,6 +8,7 @@ const SETTINGS_SUBKEY: &str = "Software\\BatteryDevice\0";
 const VAL_SHOW_BAR: &str = "ShowBatteryBar\0";
 const VAL_SHOW_NAME: &str = "ShowDeviceName\0";
 const VAL_SELECTED_DEVICE: &str = "SelectedDevice\0";
+const VAL_AUTOSTART_INIT: &str = "AutostartInitialized\0";
 
 struct RegKeyGuard(HKEY);
 
@@ -24,6 +25,7 @@ pub struct Settings {
     pub show_battery_bar: bool,
     pub show_device_name: bool,
     pub selected_device: Option<String>,
+    pub autostart_initialized: bool,
 }
 
 impl Settings {
@@ -41,6 +43,7 @@ impl Settings {
             show_battery_bar: read_dword(hkey, VAL_SHOW_BAR).unwrap_or(0) != 0,
             show_device_name: read_dword(hkey, VAL_SHOW_NAME).unwrap_or(0) != 0,
             selected_device: read_sz(hkey, VAL_SELECTED_DEVICE).filter(|s| !s.is_empty()),
+            autostart_initialized: read_dword(hkey, VAL_AUTOSTART_INIT).unwrap_or(0) != 0,
         }
     }
 
@@ -68,6 +71,7 @@ impl Settings {
 
         write_dword(hkey, VAL_SHOW_BAR, u32::from(self.show_battery_bar));
         write_dword(hkey, VAL_SHOW_NAME, u32::from(self.show_device_name));
+        write_dword(hkey, VAL_AUTOSTART_INIT, u32::from(self.autostart_initialized));
         match &self.selected_device {
             Some(id) if !id.is_empty() => write_sz(hkey, VAL_SELECTED_DEVICE, id),
             _ => delete_val(hkey, VAL_SELECTED_DEVICE),
